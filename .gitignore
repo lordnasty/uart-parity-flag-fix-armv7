@@ -1,0 +1,21 @@
+# Rust
+rust_example/target/
+rust_example/Cargo.lock
+
+# Python
+python_example/__pycache__/
+python_example/*.pyc
+python_example/.venv/
+python_example/venv/
+python_example/*.egg-info/
+
+# Log / temporanei
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

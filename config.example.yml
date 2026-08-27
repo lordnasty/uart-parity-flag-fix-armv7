@@ -1,0 +1,32 @@
+# ------------------------------------------------------------------
+# File di esempio di configurazione per un servizio che usa
+# la fix "8N1 HW + parity EVEN in SW" per un dispositivo 7E1.
+# ------------------------------------------------------------------
+
+serial:
+  port: "/dev/ttyS0"                # porta seriale fisica
+  baud_rate: 300                     # tipico RV22
+  data_bits: 7                       # SEMANTICO: dichiariamo 7-bit (documentazione)
+  parity: "even"                     # SEMANTICO: dichiariamo even parity
+  stop_bits: 1
+  timeout_seconds: 1
+
+  # --------------------------------------------------------------
+  # IL FLAG CHE FA TUTTO! Su ARMv7/SAMA5 imposta a `true`.
+  #
+  #   true  -> apri la seriale in 8N1 (8 bit, no parity HW) e
+  #            fai parita' EVEN in software.  (FUNZIONA SEMPRE).
+  #   false -> prova a usare 7E1 nativo dell'UART (non funziona
+  #            su SAMA5 ma funziona su x86 / i.MX6).
+  # --------------------------------------------------------------
+  compat_8n1_sw_parity: true
+
+paths:
+  output_continuous: "/root/output/continuous"
+  output_buffer_radio: "/root/output/buffer/radio_vf"
+  output_buffer_ip:    "/root/output/buffer/ip_ztna"
+  output_history:      "/root/output/storico"
+  logs:                "/root/logs"
+
+timing:
+  watchdog_seconds: 75                # timeout tra una misura RV22 e la successiva
